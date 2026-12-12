@@ -21,7 +21,6 @@ class Form {
         }
 
         const value = String(this.template[name]);
-        // Достаем label и labelHtml, чтобы они не попали в атрибуты инпута
         const { as, label, labelHtml, ...restOptions } = options;
         const type = as === 'textarea' ? 'textarea' : 'input';
 

@@ -50,7 +50,6 @@ describe('HexletCode', () => {
             f.input('job', { as: 'textarea', rows: 50, cols: 50 });
         });
 
-        // ИСПРАВЛЕНО: method теперь идет перед action
         expect(form).toBe('<form method="post" action="#"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>');
     });
 
@@ -60,7 +59,6 @@ describe('HexletCode', () => {
             f.submit('Wow');
         });
 
-        // ИСПРАВЛЕНО: method теперь идет перед action
         expect(form).toBe('<form method="post" action="#"><input type="submit" value="Wow"></form>');
     });
 
