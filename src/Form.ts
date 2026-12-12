@@ -1,53 +1,46 @@
-import Tag from './Tag';
+export type FormElement = {
+    type: 'input' | 'textarea' | 'submit';
+    name?: string;
+    value?: string;
+    attrs?: Record<string, any>;
+};
 
 class Form {
     private template: Record<string, any>;
-    private fields: string[] = [];
+    public elements: FormElement[] = [];
 
     constructor(template: Record<string, any>) {
         this.template = template;
     }
 
-    input(name: string, options: Record<string, any> = {}): void {
+    input(name: string, options: Record<string, any> = {}): Form {
         if (!(name in this.template)) {
             throw new Error(`Field '${name}' does not exist in the template.`);
         }
 
-        const value = this.template[name];
+        const value = String(this.template[name]);
         const { as, ...restOptions } = options;
+        const type = as === 'textarea' ? 'textarea' : 'input';
 
-        const labelText = name.charAt(0).toUpperCase() + name.slice(1);
-        const labelTag = new Tag('label', { for: name }, labelText);
-        this.fields.push(labelTag.toString());
+        const newElement: FormElement = {
+            type,
+            name,
+            value,
+            attrs: restOptions,
+        };
 
-        if (as === 'textarea') {
-            const attrs = {
-                cols: 20,
-                rows: 40,
-                ...restOptions,
-                name,
-            };
-            const tag = new Tag('textarea', attrs, String(value));
-            this.fields.push(tag.toString());
-        } else {
-            const attrs = {
-                name,
-                type: 'text',
-                value,
-                ...restOptions,
-            };
-            const tag = new Tag('input', attrs);
-            this.fields.push(tag.toString());
-        }
+        this.elements = [...this.elements, newElement];
+        return this;
     }
 
-    submit(value: string = 'Save'): void {
-        const tag = new Tag('input', { type: 'submit', value });
-        this.fields.push(tag.toString());
-    }
+    submit(value: string = 'Save'): Form {
+        const newElement: FormElement = {
+            type: 'submit',
+            value,
+        };
 
-    toString(): string {
-        return this.fields.join('');
+        this.elements = [...this.elements, newElement];
+        return this;
     }
 }
 
