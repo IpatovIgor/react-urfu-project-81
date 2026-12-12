@@ -5,17 +5,23 @@ const voidElements = new Set([
 
 class Tag {
     private name: string;
-    private attrs: Record<string, string>;
+    private attrs: Record<string, string | number | undefined | null>;
     private content: string;
 
-    constructor(name: string, attrs: Record<string, string> = {}, content: string = '') {
+    constructor(
+        name: string,
+        attrs: Record<string, string | number | undefined | null> = {},
+        content: string = ''
+    ) {
         this.name = name;
         this.attrs = attrs;
         this.content = content;
     }
 
     private renderAttributes(): string {
-        const entries = Object.entries(this.attrs);
+        const entries = Object.entries(this.attrs).filter(
+            ([, value]) => value !== undefined && value !== null
+        );
 
         if (entries.length === 0) {
             return '';
