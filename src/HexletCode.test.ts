@@ -13,6 +13,19 @@ describe('HexletCode', () => {
         expect(form).toBe(readFixture('emptyForm.html'));
     });
 
+    it('should support custom label text and label attributes', () => {
+        const template = { name: 'rob' };
+        const form = HexletCode.formFor(template, {}, (f) => {
+            f.input('name', {
+                label: 'User',
+                labelHtml: { class: 'form-label', id: 'name-label' }
+            });
+            f.submit('Ok');
+        });
+
+        expect(form).toBe('<form method="post" action="#"><label for="name" class="form-label" id="name-label">User</label><input name="name" type="text" value="rob"><input type="submit" value="Ok"></form>');
+    });
+
     it('should generate full form with labels, input, textarea and submit', () => {
         const template = { name: 'rob', job: 'hexlet' };
         const form = HexletCode.formFor(template, { method: 'post' }, (f) => {
@@ -37,7 +50,8 @@ describe('HexletCode', () => {
             f.input('job', { as: 'textarea', rows: 50, cols: 50 });
         });
 
-        expect(form).toBe('<form action="#" method="post"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>');
+        // ИСПРАВЛЕНО: method теперь идет перед action
+        expect(form).toBe('<form method="post" action="#"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>');
     });
 
     it('should support custom submit button text', () => {
@@ -46,7 +60,8 @@ describe('HexletCode', () => {
             f.submit('Wow');
         });
 
-        expect(form).toBe('<form action="#" method="post"><input type="submit" value="Wow"></form>');
+        // ИСПРАВЛЕНО: method теперь идет перед action
+        expect(form).toBe('<form method="post" action="#"><input type="submit" value="Wow"></form>');
     });
 
     it('should throw an error if field is not in template', () => {

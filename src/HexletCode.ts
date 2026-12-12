@@ -13,8 +13,8 @@ class HexletCode {
         callback: (f: Form) => void
     ): string {
         const formAttrs = {
-            action: options.url || '#',
             method: options.method || 'post',
+            action: options.url || '#',
         };
 
         const formBuilder = new Form(template);
@@ -25,8 +25,9 @@ class HexletCode {
                 return new Tag('input', { type: 'submit', value: el.value }).toString();
             }
 
-            const labelText = el.name!.charAt(0).toUpperCase() + el.name!.slice(1);
-            const labelHtml = new Tag('label', { for: el.name }, labelText).toString();
+            const labelText = el.label || (el.name!.charAt(0).toUpperCase() + el.name!.slice(1));
+            const labelAttrs = { for: el.name, ...el.labelHtml };
+            const labelHtml = new Tag('label', labelAttrs, labelText).toString();
 
             if (el.type === 'textarea') {
                 const attrs = {

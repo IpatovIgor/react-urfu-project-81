@@ -3,6 +3,8 @@ export type FormElement = {
     name?: string;
     value?: string;
     attrs?: Record<string, any>;
+    label?: string;
+    labelHtml?: Record<string, any>;
 };
 
 class Form {
@@ -19,7 +21,8 @@ class Form {
         }
 
         const value = String(this.template[name]);
-        const { as, ...restOptions } = options;
+        // Достаем label и labelHtml, чтобы они не попали в атрибуты инпута
+        const { as, label, labelHtml, ...restOptions } = options;
         const type = as === 'textarea' ? 'textarea' : 'input';
 
         const newElement: FormElement = {
@@ -27,6 +30,8 @@ class Form {
             name,
             value,
             attrs: restOptions,
+            label,
+            labelHtml,
         };
 
         this.elements = [...this.elements, newElement];
