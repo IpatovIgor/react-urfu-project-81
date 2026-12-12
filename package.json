@@ -1,0 +1,33 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "[![hexlet-check](https://github.com/IpatovIgor/react-urfu-project-81/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/IpatovIgor/react-urfu-project-81/actions)",
+  "homepage": "https://github.com/IpatovIgor/react-urfu-project-81#readme",
+  "bugs": {
+    "url": "https://github.com/IpatovIgor/react-urfu-project-81/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IpatovIgor/react-urfu-project-81.git"
+  },
+  "license": "ISC",
+  "author": "Igor",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
