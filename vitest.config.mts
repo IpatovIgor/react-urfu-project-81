@@ -10,6 +10,8 @@ export default defineConfig({
                 '**/dist/**',
                 '**/*.d.ts',
                 'src/index.ts',
+                'vitest.config.mts',
+                '**/*.test.ts'
             ],
             thresholds: {
                 statements: 80,
